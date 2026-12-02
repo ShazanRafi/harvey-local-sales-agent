@@ -19,10 +19,12 @@ const emptyProspect = {
   notes: "",
 };
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+
 async function api(path, options = {}) {
   let response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${API_BASE_URL}/api${path}`, {
       headers: { "Content-Type": "application/json", ...options.headers },
       ...options,
     });
